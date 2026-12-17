@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LingoWave AI Translator - translate text between 25+ languages instantly." />
+  <title>LingoWave AI Translator</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo"><i class="fa-solid fa-language"></i></div>
+        <div class="brand-text">
+          <h2>Lingo<span>Wave</span></h2>
+          <p>AI Translator</p>
+        </div>
+        <button class="icon-btn collapse-btn" id="collapseBtn" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i class="fa-solid fa-angles-left"></i>
+        </button>
+      </div>
+
+       <nav class="nav">
+        <button class="nav-item active" data-view="dashboard" onclick="setView('dashboard')"><i class="fa-solid fa-house"></i><span>Dashboard</span></button>
+        <button class="nav-item" data-view="translator" onclick="setView('translator')"><i class="fa-solid fa-language"></i><span>Translator</span></button>
+        <button class="nav-item" data-view="history" onclick="setView('history')"><i class="fa-regular fa-clock"></i><span>History</span></button>
+        <button class="nav-item" data-view="favorites" onclick="setView('favorites')"><i class="fa-regular fa-star"></i><span>Favorites</span></button>
+        <button class="nav-item" data-view="tts" onclick="setView('tts')"><i class="fa-solid fa-volume-high"></i><span>Text to Speech</span></button>
+        <button class="nav-item" data-view="settings" onclick="setView('settings')"><i class="fa-solid fa-gear"></i><span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="premium">
+          <i class="fa-solid fa-crown"></i>
+          <h4>Go Premium</h4>
+          <p>Unlock unlimited translations, voice features &amp; more!</p>
+          <button class="btn-primary small" id="upgradeBtn">Upgrade Now</button>
+        </div>
+
+        <div class="theme-row">
+          <span>Theme</span>
+          <div class="theme-switch-wrap">
+            <i class="fa-solid fa-moon"></i>
+            <button class="switch" id="themeToggle" role="switch" aria-label="Toggle theme"><span class="knob"></span></button>
+            <i class="fa-solid fa-sun"></i>
+          </div>
+        </div>
+
+        <p class="copyright">© 2026 LingoWave AI<br />All rights reserved.</p>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN ================= -->
+    <main class="main">
+
+      <!-- Header -->
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="welcome">
+          <h1>Welcome back! 👋</h1>
+          <p>Translate any language instantly with AI</p>
+        </div>
+        <div class="top-actions">
+          <button class="pro-btn" id="proBtn"><i class="fa-solid fa-crown"></i><span>Get Pro</span></button>
+          <button class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme"><i class="fa-regular fa-sun"></i></button>
+          <button class="icon-btn" id="bellBtn" title="Notifications" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <button class="user-btn" id="userBtn"><span class="avatar">A</span><span class="user-name">Admin</span><i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+      </header>
+
+      <!-- Stats -->
+      <section class="stats" id="statsSection" data-views="dashboard">
+        <div class="stat">
+          <div class="stat-icon violet"><i class="fa-solid fa-language"></i></div>
+          <div class="stat-info"><span>Total Translations</span><strong id="statTotal">0</strong><small>All time</small></div>
+          <svg class="spark violet-c" viewBox="0 0 100 30"><polyline points="0,24 15,18 30,22 45,10 60,16 75,6 100,12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="stat">
+          <div class="stat-icon blue"><i class="fa-solid fa-clock"></i></div>
+          <div class="stat-info"><span>Saved Time</span><strong id="statTime">0 min</strong><small>Estimated</small></div>
+          <svg class="spark blue-c" viewBox="0 0 100 30"><polyline points="0,22 20,20 35,14 50,18 70,8 85,12 100,4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="stat">
+          <div class="stat-icon cyan"><i class="fa-solid fa-star"></i></div>
+          <div class="stat-info"><span>Favorites</span><strong id="statFav">0</strong><small>Total Saved</small></div>
+          <svg class="spark cyan-c" viewBox="0 0 100 30"><polyline points="0,20 18,24 34,12 52,16 68,6 84,14 100,8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="stat">
+          <div class="stat-icon pink"><i class="fa-solid fa-globe"></i></div>
+          <div class="stat-info"><span>Languages Used</span><strong id="statLangs">0</strong><small>All time</small></div>
+          <svg class="spark pink-c" viewBox="0 0 100 30"><polyline points="0,18 15,24 32,10 48,20 66,8 82,18 100,6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </section>
+
+      <!-- Translator -->
+      <section class="card translator" id="translatorSection" data-views="dashboard translator">
+        <div class="card-head">
+          <div class="card-title">
+            <i class="fa-solid fa-wand-magic-sparkles accent"></i>
+            <div>
+              <h3>AI Language Translator</h3>
+              <p>Translate text between 25+ languages instantly</p>
+            </div>
+          </div>
+          <button class="btn-ghost" id="clearAllBtn"><i class="fa-regular fa-trash-can"></i><span>Clear All</span></button>
+        </div>
+
+        <div class="lang-row">
+          <div class="lang-col">
+            <label>From (Source Language)</label>
+            <div class="lang-select" id="srcSelect">
+              <button class="lang-btn" type="button"><img class="flag" alt="" /><span class="lang-name"></span><i class="fa-solid fa-chevron-down"></i></button>
+              <div class="lang-menu"><input class="lang-search" type="text" placeholder="Search language..." /><ul class="lang-list"></ul></div>
+            </div>
+          </div>
+
+          <button class="swap-btn" id="swapBtn" title="Swap languages" aria-label="Swap languages"><i class="fa-solid fa-right-left"></i></button>
+
+          <div class="lang-col">
+            <label>To (Target Language)</label>
+            <div class="lang-select" id="tgtSelect">
+              <button class="lang-btn" type="button"><img class="flag" alt="" /><span class="lang-name"></span><i class="fa-solid fa-chevron-down"></i></button>
+              <div class="lang-menu"><input class="lang-search" type="text" placeholder="Search language..." /><ul class="lang-list"></ul></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panels">
+          <div class="panel">
+            <textarea id="inputText" maxlength="5000" dir="auto" placeholder="Type or paste text to translate..."></textarea>
+            <div class="panel-foot">
+              <div class="panel-tools">
+                <button class="icon-btn flat" id="micBtn" title="Speak (voice input)" aria-label="Voice input"><i class="fa-solid fa-microphone"></i></button>
+                <button class="icon-btn flat" id="speakSrcBtn" title="Listen to input" aria-label="Listen to input"><i class="fa-solid fa-volume-high"></i></button>
+              </div>
+              <span class="counter" id="charCount">0 / 5000</span>
+            </div>
+          </div>
+
+          <button class="translate-btn" id="translateBtn">
+            <span class="btn-spinner"></span>
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span class="btn-label">Translate</span>
+          </button>
+
+          <div class="panel output">
+            <div class="output-text is-empty" id="outputText" dir="auto"><span class="placeholder">Translation will appear here...</span></div>
+            <div class="panel-foot">
+              <div class="panel-tools">
+                <button class="icon-btn flat" id="speakOutBtn" title="Listen to translation" aria-label="Listen to translation"><i class="fa-solid fa-volume-high"></i></button>
+                <button class="icon-btn flat" id="copyIconBtn" title="Copy translation" aria-label="Copy translation"><i class="fa-regular fa-copy"></i></button>
+                <button class="icon-btn flat" id="shareBtn" title="Share" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button>
+              </div>
+              <button class="icon-btn flat" id="favOutBtn" title="Add to favorites" aria-label="Add to favorites"><i class="fa-regular fa-star"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="act blue" id="copyBtn"><i class="fa-regular fa-copy"></i><span>Copy Text</span></button>
+          <button class="act violet" id="ttsBtn"><i class="fa-solid fa-volume-high"></i><span>Text to Speech</span></button>
+          <button class="act red" id="clearBtn"><i class="fa-regular fa-trash-can"></i><span>Clear Text</span></button>
+          <button class="act teal" id="downloadBtn"><i class="fa-solid fa-download"></i><span>Download</span></button>
+        </div>
+      </section>
+
+      <!-- Text to Speech view -->
+      <section class="card" id="ttsSection" data-views="tts" hidden>
+        <div class="card-head">
+          <div class="card-title">
+            <i class="fa-solid fa-volume-high accent"></i>
+            <div><h3>Text to Speech</h3><p>Type any text and listen to it in your chosen language</p></div>
+          </div>
+        </div>
+                <div class="tts-row">
+          <div class="lang-col">
+            <label>Text Language (language you are typing in)</label>
+            <div class="lang-select" id="ttsFromSelect">
+              <button class="lang-btn" type="button"><img class="flag" alt="" /><span class="lang-name"></span><i class="fa-solid fa-chevron-down"></i></button>
+            <div class="lang-menu"><input class="lang-search" type="text" placeholder="Search language..." /><ul class="lang-list"></ul></div>
+            </div>
+          </div>
+          <div class="lang-col">
+           <label>Speak in (language you want to hear)</label>
+            <div class="lang-select" id="ttsSelect">
+              <button class="lang-btn" type="button"><img class="flag" alt="" /><span class="lang-name"></span><i class="fa-solid fa-chevron-down"></i></button>
+              <div class="lang-menu"><input class="lang-search" type="text" placeholder="Search language..." /><ul class="lang-list"></ul></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel tts-panel">
+          <textarea id="ttsInput" dir="auto" placeholder="Type your text here..."></textarea>
+        </div>
+        <div class="panel tts-panel tts-out">
+        <div class="output-text is-empty" id="ttsOutput" dir="auto"><span class="placeholder">Translated text will appear here and be spoken...</span></div>
+        </div>
+        <div class="actions two">
+          <button class="act violet" id="ttsSpeakBtn"><i class="fa-solid fa-play"></i><span>Speak</span></button>
+          <button class="act red" id="ttsStopBtn"><i class="fa-solid fa-stop"></i><span>Stop</span></button>
+        </div>
+      </section>
+
+      <!-- Settings view -->
+      <section class="card" id="settingsSection" data-views="settings" hidden>
+        <div class="card-head">
+          <div class="card-title">
+            <i class="fa-solid fa-gear accent"></i>
+            <div><h3>Settings</h3><p>Customize your LingoWave experience</p></div>
+          </div>
+        </div>
+        <div class="setting">
+          <div><h4>Speech speed</h4><p>Controls how fast Text-to-Speech reads.</p></div>
+          <div class="range-wrap"><input type="range" id="rateRange" min="0.5" max="1.5" step="0.1" value="1" /><span id="rateValue">1.0x</span></div>
+        </div>
+        <div class="setting">
+          <div><h4>Save translation history</h4><p>Store translations in your browser (localStorage).</p></div>
+          <button class="switch on" id="saveHistoryToggle" role="switch" aria-label="Save history"><span class="knob"></span></button>
+        </div>
+        <div class="setting">
+          <div><h4>Reset all data</h4><p>Delete history, favorites and statistics.</p></div>
+          <button class="btn-ghost danger" id="resetDataBtn"><i class="fa-regular fa-trash-can"></i><span>Reset</span></button>
+        </div>
+      </section>
+
+      <!-- History -->
+      <section class="card history" id="historySection" data-views="dashboard history favorites">
+        <div class="card-head">
+          <div class="card-title">
+            <i class="fa-regular fa-clock"></i>
+            <h3 id="historyTitle">Recent Translations</h3>
+          </div>
+          <button class="btn-ghost" id="viewAllBtn">View All History</button>
+          <button class="btn-ghost danger" id="clearHistoryBtn" hidden><i class="fa-regular fa-trash-can"></i><span>Clear History</span></button>
+        </div>
+        <div class="h-list" id="historyList"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <script src="script.js"></script>
+</body>
+</html>

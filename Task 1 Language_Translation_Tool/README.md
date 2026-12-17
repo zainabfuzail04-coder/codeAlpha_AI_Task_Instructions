@@ -1,69 +1,89 @@
-# 🌊 CodeAlpha_LanguageTranslationTool
+# 🌊 LingoWave AI Translator
 
-**LingoWave AI Translator** is a modern web-based language translation tool built for the **CodeAlpha Artificial Intelligence Internship – Task 1**.
+A premium, modern AI-powered language translation dashboard built for the **CodeAlpha Artificial Intelligence Internship – Task 1: Language Translation Tool**.
 
-Users enter text, pick the source and target languages, and get the translated text instantly using the **MyMemory Translation API**.
+Translate text between 25+ languages using the real **MyMemory Translation API**, listen to translations with Text-to-Speech, copy results, and keep a translation history.
 
 ## ✨ Features
 
-- Text input with a live character counter (max 5,000 characters)
-- Source and target language dropdowns with search and flags (25+ languages)
-- Real-time translation through a REST translation API
+- Text input panel with live character counter (5000 max)
+- Source & target language dropdowns with search and flags
+- Real-time translation using the MyMemory Translation API (no fake responses)
+- Translate button with loading animation
 - Swap languages button
-- **Copy** translation to clipboard
-- **Text-to-Speech** using the Web Speech API
+- Copy translation button
+- Text-to-Speech (Web Speech API)
 - Voice input (microphone) in supported browsers
-- Download translation as a `.txt` file
-- Translation history and favorites (saved in `localStorage`)
-- Dashboard statistics (total translations, favorites, languages used)
-- Dark / Light theme and collapsible sidebar
+- Clear text, Download translation (.txt) and Share
+- Translation history and favorites saved in `localStorage`
+- Dashboard statistics (total translations, saved time, favorites, languages used)
+- Dark / Light theme, collapsible sidebar
 - Fully responsive (mobile, tablet, desktop)
-- Error handling for empty input, network errors, timeouts and API limits
+- Error handling for empty input, network errors, timeouts, API limits and unavailable translations
 
 ## 🛠️ Technologies Used
 
-- HTML5, CSS3, Vanilla JavaScript (ES6+)
+- HTML5
+- CSS3 (Grid, Flexbox, animations, CSS variables)
+- Vanilla JavaScript (ES6+)
 - MyMemory Translation API
-- Web Speech API (Speech Synthesis and Recognition)
-- Font Awesome, Google Fonts
+- Web Speech API (Speech Synthesis & Recognition)
+- Font Awesome icons, Google Fonts (Inter, Noto Nastaliq Urdu)
 
-## 📁 Project Structure
+## 🎨 Color Theme
+
+| Name            | Hex       |
+|-----------------|-----------|
+| Midnight Indigo | `#10152F` |
+| Electric Violet | `#8B5CF6` |
+| Neon Cyan       | `#22D3EE` |
+| Soft White      | `#F8FAFC` |
+
+## 📁 Folder Structure
 
 ```
-CodeAlpha_LanguageTranslationTool/
-├── index.html    # UI layout
-├── style.css     # Styling and themes
-├── script.js     # Translation logic, history, TTS, theme
+LingoWave-AI-Translator/
+├── index.html
+├── style.css
+├── script.js
 └── README.md
 ```
 
-## 🚀 How to Run
+## ⚙️ Installation
 
-No installation is needed.
-
-1. Clone the repository:
+1. Download or clone the repository:
    ```bash
-   git clone https://github.com/<your-username>/CodeAlpha_LanguageTranslationTool.git
-   cd CodeAlpha_LanguageTranslationTool
+   git clone https://github.com/YOUR-USERNAME/CodeAlpha_LingoWaveAITranslator.git
    ```
-2. Open `index.html` in your browser.
-   (Optional: use the VS Code **Live Server** extension.)
+2. Open the folder in **VS Code**.
+3. Install the **Live Server** extension.
 
-## ⚙️ How It Works
+## ▶️ How to Run
 
-1. The user types text and selects the source and target languages.
-2. `script.js` splits long text into chunks (the API accepts about 500 bytes per request).
-3. Each chunk is sent to `https://api.mymemory.translated.net/get`.
-4. The responses are joined and the translated text is shown on screen.
+1. Open `index.html` in VS Code.
+2. Right-click → **Open with Live Server** (or click **Go Live** at the bottom right).
+3. The app opens at `http://127.0.0.1:5500`.
 
-> **Tip:** Set your email in `API_EMAIL` inside `script.js` to raise the free daily limit of MyMemory.
+An active internet connection is required for translations.
 
-## 🌍 Supported Languages
+## 🔌 API Information
 
-English, Urdu, Hindi, Arabic, French, Spanish, German, Chinese, Turkish, Portuguese, Russian, Japanese, Korean, Italian, Bengali, Punjabi, Persian, Indonesian, Malay, Dutch, Swedish, Polish, Vietnamese, Thai, Greek, Hebrew.
+- **API:** [MyMemory Translation API](https://mymemory.translated.net/doc/spec.php)
+- **Endpoint:** `https://api.mymemory.translated.net/get?q=TEXT&langpair=en|ur`
+- **Free limit:** ~5,000 characters/day (anonymous), ~50,000 with an email (`de` parameter).
+- **Per request limit:** 500 bytes, so long text is automatically split into chunks.
+- Set `API_EMAIL` in `script.js` to increase the daily limit.
 
-## 👤 Author
+## 📸 Screenshots
 
-**Your Name**
-CodeAlpha AI Internship – Task 1
-LinkedIn: <your-linkedin-link>
+> Add your screenshots here after running the project.
+
+![Dashboard](screenshots/dashboard.png)
+
+## 👨‍💻 Author
+
+Built by **YOUR NAME** as part of the CodeAlpha AI Internship.
+
+## 📄 License
+
+This project is for educational purposes.
