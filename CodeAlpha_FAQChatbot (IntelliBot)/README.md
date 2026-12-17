@@ -1,110 +1,81 @@
-# 🤖 CodeAlpha_FAQChatbot (IntelliBot)
+# IntelliBot – AI-Powered FAQ & Knowledge Platform
 
-**IntelliBot** is an AI-powered FAQ chatbot built for the **CodeAlpha Artificial Intelligence Internship – Task 2**.
+IntelliBot is a modern, full-stack Flask + Google Gemini AI web application featuring a hybrid FAQ + Knowledge Base + Gemini AI engine, persistent SQLite storage via SQLAlchemy, interactive Chart.js analytics, and a responsive SaaS admin console.
 
-It uses a hybrid approach. The chatbot first matches the user's question against stored FAQs using NLP text preprocessing and similarity matching. If there is no good match, it searches uploaded documents and, when configured, falls back to **Google Gemini AI**.
+## Key Features
 
-## ✨ Features
+- **Hybrid AI Chat Engine**:
+  1. Searches the curated SQLite FAQ database using fuzzy NLP + typo-tolerant matching.
+  2. Searches uploaded Knowledge Base documents (`.txt`, `.pdf`, `.docx`, or manual entries) for grounded context.
+  3. Routes general knowledge, programming, science, educational, business, and multilingual (English, Urdu, Roman Urdu) questions—as well as follow-up turns—to Google Gemini AI via the official `google-genai` SDK.
+  4. Never fabricates AI answers when the API key is missing or the service is unavailable.
+- **ChatGPT-Style Chat Interface**:
+  - Conversation history sidebar, new/clear chat, suggested prompts, markdown & code-block rendering, copy answer, regenerate answer, helpful/not helpful feedback buttons, timestamps, and auto-scroll.
+- **Full Admin Suite**:
+  - **Dashboard** & **Analytics**: Real database KPIs and interactive Chart.js charts (daily, weekly, monthly activity, response sources, categories, satisfaction score).
+  - **All FAQs**: Full CRUD, search, category/status filters, sorting, pagination, and JSON/CSV import & export.
+  - **Knowledge Base**: Upload TXT, PDF, and DOCX files with automatic text extraction, plus manual knowledge editing and search.
+  - **Categories**, **Conversations**, **Feedback**, and **Settings** (profile, password update, chatbot parameters, light/dark mode, and server-side `.env` Gemini key & model configuration).
+- **Security**:
+  - Admin authentication with Werkzeug password hashing, HTTP-only session cookies, CSRF protection on all state-changing routes, safe file upload validation, and server-only `.env` secret management.
 
-**Chatbot**
-- Text preprocessing: lowercasing, punctuation removal, tokenization, stop-word removal (English and Roman Urdu)
-- Typo-tolerant FAQ matching with similarity scoring
-- Best matching answer is shown as the chatbot reply
-- Knowledge Base search over uploaded `.txt`, `.pdf` and `.docx` files
-- Optional Gemini AI fallback for questions not covered by FAQs
-- Chat UI with conversation history, suggested prompts, copy answer, regenerate and helpful / not helpful feedback
+## Project Structure
 
-**Admin panel**
-- Secure login (password hashing, HTTP-only cookies, CSRF protection)
-- Dashboard and analytics with Chart.js
-- FAQ management: add, edit, delete, search, filter, import and export (JSON/CSV)
-- Knowledge Base, Categories, Conversations, Feedback and Settings pages
-- Light / Dark mode
-
-## 🛠️ Technologies Used
-
-- Python, Flask, Flask-SQLAlchemy, SQLite
-- NLP: custom tokenizer and fuzzy similarity matching (`difflib`)
-- Google Gemini API (`google-genai`)
-- `pypdf` and `python-docx` for document parsing
-- HTML, CSS, JavaScript, Chart.js
-- `pytest` for testing
-
-## 📁 Project Structure
-
-```
-CodeAlpha_FAQChatbot/
-├── app.py                  # Flask entry point
-├── config.py               # App configuration
-├── models.py               # Database models
-├── requirements.txt
-├── .env.example            # Environment variables template
-├── database/               # DB setup (SQLite file is created here)
-├── routes/                 # Pages, API and auth routes
+```text
+├── app.py                     # Flask application factory & entry point
+├── config.py                  # Environment & app configuration
+├── models.py                  # SQLAlchemy database models
+├── requirements.txt           # Python dependencies
+├── .env.example               # Environment variable template
+├── database/
+│   └── db.py                  # SQLite initialization, default settings & starter FAQs
 ├── services/
-│   ├── faq_service.py      # Text preprocessing and FAQ matching
-│   ├── knowledge_service.py# Document parsing and retrieval
-│   ├── gemini_service.py   # Gemini AI integration
-│   ├── hybrid_chat_service.py
-│   ├── analytics_service.py
-│   └── auth_service.py
-├── templates/              # HTML pages
-├── static/                 # CSS, JS, images
-├── uploads/                # Uploaded documents
-└── tests/test_intellibot.py
+│   ├── auth_service.py        # Session auth & CSRF helpers
+│   ├── faq_service.py         # Hybrid NLP & fuzzy FAQ matching
+│   ├── gemini_service.py      # Official google-genai SDK integration
+│   ├── knowledge_service.py   # TXT/PDF/DOCX extraction & chunk retrieval
+│   ├── hybrid_chat_service.py # Chat orchestration & conversation memory
+│   └── analytics_service.py   # Real-time SQLAlchemy metrics & charts
+├── routes/
+│   ├── auth.py                # /login & /logout
+│   ├── pages.py               # All 9 protected dashboard HTML views
+│   └── api.py                 # RESTful JSON APIs
+├── templates/                 # Jinja2 HTML templates
+├── static/                    # CSS design system, modular JS & SVG brand assets
+└── uploads/                   # Uploaded Knowledge Base documents (gitignored)
 ```
 
-## 🚀 Installation and Setup
+## Setup & Run Locally (Windows PowerShell)
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/<your-username>/CodeAlpha_FAQChatbot.git
-   cd CodeAlpha_FAQChatbot
+1. **Create and activate a virtual environment (recommended outside the repo, or locally if gitignored):**
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
    ```
-2. Create and activate a virtual environment:
-   ```bash
-   python -m venv venv
-   venv\Scripts\activate        # Windows
-   source venv/bin/activate     # Linux / macOS
+
+2. **Install dependencies:**
+   ```powershell
+   python -m pip install -r requirements.txt
    ```
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
+
+3. **Configure environment variables:**
+   Copy `.env.example` to `.env` (if not already present) and set your Google Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey):
+   ```dotenv
+   GEMINI_API_KEY=your_google_gemini_api_key_here
+   GEMINI_MODEL=gemini-2.5-flash
+   SECRET_KEY=replace-with-a-strong-random-secret
+   ADMIN_USERNAME=admin
+   ADMIN_PASSWORD=Admin@123
    ```
-4. Create your `.env` file from the template:
-   ```bash
-   copy .env.example .env       # Windows
-   cp .env.example .env         # Linux / macOS
-   ```
-5. Edit `.env` and set a strong `SECRET_KEY`. Optionally add your `GEMINI_API_KEY` (get one at https://aistudio.google.com/apikey). The chatbot works with FAQs even without a key.
-6. Run the app:
-   ```bash
+
+4. **Run the application:**
+   ```powershell
    python app.py
    ```
-7. Open http://127.0.0.1:5000 in your browser.
+   Open **http://127.0.0.1:5000** in your browser and sign in with your configured admin credentials (`admin` / `Admin@123` by default—change the password under **Settings**).
 
-**Default admin login (first run only):** `admin` / `Admin@123`. Change the password from the Settings page after logging in.
+## Running Tests
 
-## 🧪 Run Tests
-
-```bash
-pytest
+```powershell
+python -m pytest -v
 ```
-
-## ⚙️ How It Works
-
-1. The user's question is cleaned and tokenized.
-2. It is compared with every stored FAQ question using similarity scoring.
-3. If a good match is found, the stored answer is displayed.
-4. Otherwise the Knowledge Base is searched, and then Gemini AI is used if an API key is configured.
-5. Every conversation and feedback is saved for analytics.
-
-## 🔐 Security Note
-
-Never commit your `.env` file. It is already listed in `.gitignore`.
-
-## 👤 Author
-
-**Your Name**
-CodeAlpha AI Internship – Task 2
-LinkedIn: <your-linkedin-link>
